@@ -1,4 +1,6 @@
+<!-- py-canon:title:start -->
 # gringotts: prepaid credits for your FastAPI
+<!-- py-canon:title:end -->
 
 [![PyPI version](https://img.shields.io/pypi/v/gringotts-api.svg)](https://pypi.org/project/gringotts-api/)
 [![Downloads](https://static.pepy.tech/badge/gringotts-api)](https://pepy.tech/project/gringotts-api)
