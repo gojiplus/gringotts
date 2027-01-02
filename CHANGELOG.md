@@ -6,6 +6,11 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.0] - 2027-01-02
+
+- Require Python 3.14 or later.
+- Keep the SQLAlchemy session type available during FastAPI route registration.
+
 ### Changed
 
 - Adopted the py-canon package standard, including the native uv build backend
