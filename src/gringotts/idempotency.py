@@ -683,7 +683,7 @@ def _form_api_key(headers, body: bytes) -> str | None:
         values = parse_qs(
             body.decode("utf-8"), keep_blank_values=True, max_num_fields=100
         ).get("api_key")
-    except (UnicodeDecodeError, ValueError):
+    except UnicodeDecodeError, ValueError:
         return None
     # Starlette's FormData.get() returns the last occurrence of a repeated field;
     # scoping must use the exact same credential as the Checkout route.

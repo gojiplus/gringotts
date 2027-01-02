@@ -5,7 +5,9 @@ import logging
 from collections.abc import Callable, Iterator
 
 from fastapi import Depends, HTTPException, Request
-from sqlalchemy.orm import Session
+
+# FastAPI resolves endpoint annotations at registration.
+from sqlalchemy.orm import Session  # noqa: TC002
 
 from . import crud, db
 from .db import get_session
@@ -86,7 +88,7 @@ def charge(cost: CostSpec) -> Callable[..., Iterator[User]]:
             user_id = user.id
             try:
                 yield user
-            except (Exception, asyncio.CancelledError):
+            except Exception, asyncio.CancelledError:
                 # Refund on any abnormal exit, including a client disconnect
                 # (CancelledError is a BaseException, so `except Exception`
                 # alone would let it consume credits for undelivered work).

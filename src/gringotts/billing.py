@@ -1,9 +1,12 @@
 """Stripe Checkout session creation for credit packs."""
 
+from typing import TYPE_CHECKING
+
 import stripe
 
-from .config import CreditPack, GringottsConfig
-from .models import User
+if TYPE_CHECKING:
+    from .config import CreditPack, GringottsConfig
+    from .models import User
 
 
 def create_checkout_session(

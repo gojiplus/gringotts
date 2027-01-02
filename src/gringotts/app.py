@@ -1,6 +1,7 @@
 """Application wiring: `init_app` registers the 402 handler and mounts routes."""
 
-from fastapi import FastAPI, Request
+from typing import TYPE_CHECKING
+
 from fastapi.responses import JSONResponse
 from starlette.routing import Match
 
@@ -9,6 +10,9 @@ from .config import GringottsConfig
 from .exceptions import PaymentRequiredError, payment_required_body
 from .idempotency import IdempotencyMiddleware
 from .router import build_router
+
+if TYPE_CHECKING:
+    from fastapi import FastAPI, Request
 
 
 def init_app(app: FastAPI, config: GringottsConfig | None = None) -> None:

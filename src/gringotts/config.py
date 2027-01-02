@@ -1,8 +1,11 @@
 """Library configuration passed to `init_app`."""
 
 import os
-from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 # Currencies with no minor unit — Stripe's amount is already the whole-unit value
 # (e.g. JPY 500 means ¥500, not ¥5.00). Source of truth:

@@ -8,10 +8,14 @@ one legacy hop that needs a full table rebuild — adding ``CHECK(credits>=0)`` 
 a pre-0.2.0 SQLite ``users`` table — is a documented recreate, not a step here.
 """
 
-from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 from sqlalchemy import inspect, text
-from sqlalchemy.engine import Engine
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from sqlalchemy.engine import Engine
 
 SCHEMA_VERSION_TABLE = "gringotts_schema_version"
 
