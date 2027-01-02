@@ -52,5 +52,6 @@ regress:
   path Stripe uses when it retries a delivery, so it is the real test of the
   ledger's `external_id` uniqueness guard.
 
-Releases are tag-driven (`preen release X.Y.Z`); never hand-edit versions —
-the git tag is the version.
+Set the version in `pyproject.toml` with `uv version X.Y.Z` and commit the
+updated lockfile. Tag the tested commit `vX.Y.Z`. The release workflow
+checks that the tag matches the built version before publication.
