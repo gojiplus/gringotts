@@ -4,14 +4,13 @@
 """
 
 import os
+from collections.abc import Iterator  # noqa: TC003 -- FastAPI evaluates this dependency signature.
 from typing import TYPE_CHECKING
 
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
-
     from sqlalchemy.engine import Engine
 
 # How long SQLite waits on a locked database before raising, in seconds.
