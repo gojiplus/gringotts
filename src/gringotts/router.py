@@ -3,19 +3,18 @@
 import html
 import logging
 from importlib.resources import files
-from typing import TYPE_CHECKING
 
 import stripe
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
+# FastAPI resolves endpoint annotations at registration.
+from sqlalchemy.orm import Session  # noqa: TC002
+
 from . import billing, crud, pages
 from .config import GringottsConfig, format_money
 from .db import get_session
 from .dependencies import API_KEY_HEADER, authenticate
-
-if TYPE_CHECKING:
-    from sqlalchemy.orm import Session
 
 logger = logging.getLogger(__name__)
 

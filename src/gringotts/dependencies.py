@@ -3,17 +3,16 @@
 import asyncio
 import logging
 from collections.abc import Callable, Iterator
-from typing import TYPE_CHECKING
 
 from fastapi import Depends, HTTPException, Request
+
+# FastAPI resolves endpoint annotations at registration.
+from sqlalchemy.orm import Session  # noqa: TC002
 
 from . import crud, db
 from .db import get_session
 from .exceptions import InvalidAPIKeyError, PaymentRequiredError
 from .models import User
-
-if TYPE_CHECKING:
-    from sqlalchemy.orm import Session
 
 logger = logging.getLogger(__name__)
 
