@@ -218,7 +218,7 @@ Four tables, created by `gringotts init-db`:
   matches this row exactly.
 
 Works on SQLite out of the box and Postgres via
-`DATABASE_URL=postgresql://...` (both run in CI, including a parallel-writer
+`DATABASE_URL=postgresql+psycopg://...` (both run in CI, including a parallel-writer
 test that proves no overspend). On SQLite the engine uses WAL and a
 `busy_timeout` (default 30s, `GRINGOTTS_SQLITE_BUSY_TIMEOUT` to change) so
 concurrent writers wait rather than erroring with "database is locked."

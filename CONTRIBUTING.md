@@ -21,7 +21,7 @@ uvx preen check --strict
 To run the test suite against Postgres instead of SQLite:
 
 ```bash
-GRINGOTTS_TEST_DATABASE_URL=postgresql://... uv run pytest
+GRINGOTTS_TEST_DATABASE_URL=postgresql+psycopg://... uv run pytest
 ```
 
 ## Verifying the Stripe loop end to end

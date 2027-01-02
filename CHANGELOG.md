@@ -8,10 +8,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.5.0] - 2027-01-02
 
+### Changed
+
 - Require Python 3.14 or later and Stripe 11.4.0 or later.
 - Keep the SQLAlchemy session type available during FastAPI route registration.
-
-### Changed
 
 - Adopted the py-canon package standard, including the native uv build backend
   and shared CI, documentation, and release workflows. PostgreSQL and
