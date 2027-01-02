@@ -3,16 +3,19 @@
 import html
 import logging
 from importlib.resources import files
+from typing import TYPE_CHECKING
 
 import stripe
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
-from sqlalchemy.orm import Session
 
 from . import billing, crud, pages
 from .config import GringottsConfig, format_money
 from .db import get_session
 from .dependencies import API_KEY_HEADER, authenticate
+
+if TYPE_CHECKING:
+    from sqlalchemy.orm import Session
 
 logger = logging.getLogger(__name__)
 
@@ -52,7 +55,7 @@ def _expandable_id(value) -> str | None:
         return value or None
     try:
         id_ = value["id"]
-    except (KeyError, TypeError):
+    except KeyError, TypeError:
         return None
     return id_ if isinstance(id_, str) and id_ else None
 
@@ -100,13 +103,13 @@ def _checkout_order_marker(session, db: Session) -> str | None:
     """Return this library's order marker, or None for unrelated Checkout."""
     try:
         metadata_reference = session["metadata"]["gringotts_order_id"]
-    except (KeyError, TypeError):
+    except KeyError, TypeError:
         metadata_reference = None
     if isinstance(metadata_reference, str) and metadata_reference:
         return metadata_reference
     try:
         reference = session["client_reference_id"]
-    except (KeyError, TypeError):
+    except KeyError, TypeError:
         return None
     if (
         isinstance(reference, str)
@@ -124,7 +127,7 @@ def _retrieve_checkout(session, event_id: str, stripe_secret_key: str | None):
     """Retrieve a Checkout Session whose immutable event snapshot is incomplete."""
     try:
         session_id = session["id"]
-    except (KeyError, TypeError):
+    except KeyError, TypeError:
         session_id = None
     if not isinstance(session_id, str) or not session_id or not stripe_secret_key:
         logger.error(
@@ -210,7 +213,7 @@ def _process_refund(db, event, *, stripe_secret_key: str | None) -> None:
         refund_id = refund["id"]
         refund_amount = int(refund["amount"])
         status = refund["status"]
-    except (KeyError, TypeError, ValueError):
+    except KeyError, TypeError, ValueError:
         payment_intent = refund_id = status = None
         refund_amount = 0
     if (
@@ -223,7 +226,7 @@ def _process_refund(db, event, *, stripe_secret_key: str | None) -> None:
     ):
         try:
             original_refund_id = refund["id"]
-        except (KeyError, TypeError):
+        except KeyError, TypeError:
             original_refund_id = None
         if (
             not isinstance(original_refund_id, str)
@@ -254,7 +257,7 @@ def _process_refund(db, event, *, stripe_secret_key: str | None) -> None:
             raise HTTPException(
                 status_code=503, detail="Refund data incomplete; retry later"
             ) from err
-        except (KeyError, TypeError, ValueError):
+        except KeyError, TypeError, ValueError:
             payment_intent = refund_id = status = None
             refund_amount = 0
         if (
@@ -303,7 +306,7 @@ def _process_dispute(
         payment_intent = _expandable_id(dispute["payment_intent"])
         dispute_id = dispute["id"]
         dispute_amount = int(dispute["amount"])
-    except (KeyError, TypeError, ValueError):
+    except KeyError, TypeError, ValueError:
         payment_intent = dispute_id = None
         dispute_amount = 0
     if (
@@ -314,7 +317,7 @@ def _process_dispute(
     ):
         try:
             original_dispute_id = dispute["id"]
-        except (KeyError, TypeError):
+        except KeyError, TypeError:
             original_dispute_id = None
         if (
             not isinstance(original_dispute_id, str)
@@ -341,7 +344,7 @@ def _process_dispute(
             raise HTTPException(
                 status_code=503, detail="Dispute data incomplete; retry later"
             ) from err
-        except (KeyError, TypeError, ValueError):
+        except KeyError, TypeError, ValueError:
             payment_intent = dispute_id = None
             dispute_amount = 0
         if (
@@ -620,7 +623,7 @@ def build_router(config: GringottsConfig) -> APIRouter:
                     currency,
                     payment_intent_id,
                 ) = _checkout_fields(session)
-            except (KeyError, TypeError, ValueError):
+            except KeyError, TypeError, ValueError:
                 session = _retrieve_checkout(
                     session, event["id"], config.stripe_secret_key
                 )
@@ -635,7 +638,7 @@ def build_router(config: GringottsConfig) -> APIRouter:
                         currency,
                         payment_intent_id,
                     ) = _checkout_fields(session)
-                except (KeyError, TypeError, ValueError):
+                except KeyError, TypeError, ValueError:
                     logger.error(
                         "gringotts webhook %s: retrieved Checkout Session is "
                         "incomplete",

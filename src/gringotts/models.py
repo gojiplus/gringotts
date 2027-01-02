@@ -30,9 +30,7 @@ class User(Base):
     credits: Mapped[int] = mapped_column(default=0)
     is_admin: Mapped[bool] = mapped_column(default=False)
 
-    transactions: Mapped[list["CreditTransaction"]] = relationship(
-        back_populates="user"
-    )
+    transactions: Mapped[list[CreditTransaction]] = relationship(back_populates="user")
 
 
 class CreditTransaction(Base):

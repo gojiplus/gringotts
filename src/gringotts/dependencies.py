@@ -3,14 +3,17 @@
 import asyncio
 import logging
 from collections.abc import Callable, Iterator
+from typing import TYPE_CHECKING
 
 from fastapi import Depends, HTTPException, Request
-from sqlalchemy.orm import Session
 
 from . import crud, db
 from .db import get_session
 from .exceptions import InvalidAPIKeyError, PaymentRequiredError
 from .models import User
+
+if TYPE_CHECKING:
+    from sqlalchemy.orm import Session
 
 logger = logging.getLogger(__name__)
 
@@ -86,7 +89,7 @@ def charge(cost: CostSpec) -> Callable[..., Iterator[User]]:
             user_id = user.id
             try:
                 yield user
-            except (Exception, asyncio.CancelledError):
+            except Exception, asyncio.CancelledError:
                 # Refund on any abnormal exit, including a client disconnect
                 # (CancelledError is a BaseException, so `except Exception`
                 # alone would let it consume credits for undelivered work).

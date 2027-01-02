@@ -6,16 +6,19 @@ All routes require an API key whose user has `is_admin`.
 """
 
 import html
+from typing import TYPE_CHECKING
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response
-from sqlalchemy.orm import Session
 
 from . import auth, crud, pages
 from .config import GringottsConfig, format_money
 from .db import get_session
 from .dependencies import require_admin
 from .models import User
+
+if TYPE_CHECKING:
+    from sqlalchemy.orm import Session
 
 
 def _is_htmx(request: Request) -> bool:

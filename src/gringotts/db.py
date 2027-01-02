@@ -4,11 +4,15 @@
 """
 
 import os
-from collections.abc import Iterator
+from typing import TYPE_CHECKING
 
 from sqlalchemy import create_engine, event
-from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+
+    from sqlalchemy.engine import Engine
 
 # How long SQLite waits on a locked database before raising, in seconds.
 SQLITE_BUSY_TIMEOUT = float(os.getenv("GRINGOTTS_SQLITE_BUSY_TIMEOUT", "30"))
