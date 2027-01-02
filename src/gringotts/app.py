@@ -1,6 +1,6 @@
 """Application wiring: `init_app` registers the 402 handler and mounts routes."""
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request  # noqa: TC002 - inspected at runtime
 from fastapi.responses import JSONResponse
 from starlette.routing import Match
 
