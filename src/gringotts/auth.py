@@ -6,10 +6,8 @@ Keys are prefixed `gk_`, stored only as SHA-256 hashes, and shown exactly once.
 import hashlib
 import hmac
 import secrets
-from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session
 
 KEY_PREFIX = "gk_"
 

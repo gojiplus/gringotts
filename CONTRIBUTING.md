@@ -21,7 +21,7 @@ uvx preen check --strict
 To run the test suite against Postgres instead of SQLite:
 
 ```bash
-GRINGOTTS_TEST_DATABASE_URL=postgresql://... uv run pytest
+GRINGOTTS_TEST_DATABASE_URL=postgresql+psycopg://... uv run pytest
 ```
 
 ## Verifying the Stripe loop end to end
@@ -52,5 +52,6 @@ regress:
   path Stripe uses when it retries a delivery, so it is the real test of the
   ledger's `external_id` uniqueness guard.
 
-Releases are tag-driven (`preen release X.Y.Z`); never hand-edit versions —
-the git tag is the version.
+Set the version in `pyproject.toml` with `uv version X.Y.Z` and commit the
+updated lockfile. Tag the tested commit `vX.Y.Z`. The release workflow
+checks that the tag matches the built version before publication.

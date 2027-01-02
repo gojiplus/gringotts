@@ -1,12 +1,9 @@
 """Server-rendered HTML shells and fragments (no template engine, htmx-enhanced)."""
 
 import html
-from typing import TYPE_CHECKING
+from collections.abc import Sequence
 
-if TYPE_CHECKING:
-    from collections.abc import Sequence
-
-    from .models import CreditTransaction
+from .models import CreditTransaction
 
 _BASE_CSS = """
   * { box-sizing: border-box; }

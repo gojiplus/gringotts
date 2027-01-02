@@ -1,7 +1,7 @@
 # gringotts-api
 
 ```{include} ../README.md
-:start-line: 1
+:start-after: <!-- py-canon:title:end -->
 ```
 
 ```{toctree}

@@ -2,15 +2,12 @@
 
 import logging
 import secrets
-from typing import TYPE_CHECKING
 
 from sqlalchemy import case, func
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 
 from . import auth, models
-
-if TYPE_CHECKING:
-    from sqlalchemy.orm import Session
 
 logger = logging.getLogger(__name__)
 

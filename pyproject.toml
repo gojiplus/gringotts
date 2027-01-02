@@ -35,7 +35,7 @@ dependencies = [
   "stripe>=11.4.0",
   "python-multipart>=0.0.9",
 ]
-version = "0.4.0"
+version = "0.5.0"
 
 [project.urls]
 Homepage = "https://github.com/gojiplus/gringotts"
@@ -84,7 +84,7 @@ select = [
 # D203/D213: the google convention the fleet standard picks. W191/D206/D300:
 # ruff's own docs list these as always incompatible with `ruff format`, which
 # the standard also runs.
-ignore = ["D203", "D213", "W191", "D206", "D300", "A001", "A002"]
+ignore = ["TC001", "TC002", "TC003", "D203", "D213", "W191", "D206", "D300", "A001", "A002"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
