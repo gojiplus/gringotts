@@ -1,7 +1,7 @@
 """Library configuration passed to `init_app`."""
 
 import os
-from collections.abc import Callable  # noqa: TC003 - resolved by get_type_hints
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 # Currencies with no minor unit — Stripe's amount is already the whole-unit value

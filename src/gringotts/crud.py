@@ -5,7 +5,7 @@ import secrets
 
 from sqlalchemy import case, func
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session  # noqa: TC002 - public grant signature
+from sqlalchemy.orm import Session
 
 from . import auth, models
 
